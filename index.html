@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oceano Vivo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <header class="apple-header">
+        <nav>
+            <div class="logo"> Oceano Vivo</div>
+            <div class="nav-links">
+                <a href="#missao">Missão</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section id="hero" class="apple-hero">
+            <div class="hero-content">
+                <h1>Oceano Vivo,<br><span class="gradient-text">Futuro Brilhante</span></h1>
+                <p class="hero-desc">Inspirando uma nova geração a proteger a vida marinha.<br>União, impacto e ação.</p>
+                <button class="cta-btn" onclick="scrollToSection('missao')">Descubra nossa missão</button>
+            </div>
+            <img class="hero-img" src="assets/images/tartaruga.jpg" alt="Tartaruga marinha nadando no oceano">
+        </section>
+        <section id="missao" class="apple-section fade-in">
+            <h2>Missão</h2>
+            <p class="section-desc">Nossa missão é garantir que as futuras gerações possam admirar a beleza e a diversidade dos oceanos. Atuamos com projetos de conservação, educação e mobilização social, sempre com transparência e inovação.</p>
+        </section>
+        <section id="projetos" class="apple-section fade-in">
+            <h2>Projetos em Destaque</h2>
+            <div class="apple-cards">
+                <div class="apple-card">
+                    <div class="card-img-wrapper">
+                        <img src="assets/images/corais vivos.jpg" alt="Corais Vivos">
+                    </div>
+                    <h3>Corais Vivos</h3>
+                    <p>Restauração e monitoramento de recifes ameaçados.</p>
+                </div>
+                <div class="apple-card">
+                    <div class="card-img-wrapper">
+                        <img src="assets/images/praias limpas.jpg" alt="Praias Limpas">
+                    </div>
+                    <h3>Praias Limpa</h3>
+                    <p>Mutirões de limpeza e educação ambiental.</p>
+                </div>
+                <div class="apple-card">
+                    <div class="card-img-wrapper">
+                        <img src="assets/images/tar2taruga.jpg" alt="Resgate Marinho">
+                    </div>
+                    <h3>Resgate Marinho</h3>
+                    <p>Reabilitação de animais e soltura responsável.</p>
+                </div>
+            </div>
+        </section>
+        <section id="video" class="apple-section fade-in">
+            <div class="video-feature">
+                <h2 class="video-highlight">O futuro do oceano depende de nós.</h2>
+                <iframe src="https://www.youtube.com/embed/qw-3s_hYUQs" title="Tartaruga marinha - vídeo" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </section>
+        <section id="contato" class="apple-section fade-in">
+            <h2>Fale Conosco</h2>
+            <form id="contact-form" action="https://formspree.io/f/xyznawga" method="POST">
+                <!-- Configurações do Formspree -->
+                <input type="hidden" name="_to" value="topgianthiago@gmail.com">
+                <input type="hidden" name="_subject" value="Nova mensagem do site Oceano Vivo">
+                <input type="hidden" name="_replyto" value="topgianthiago@gmail.com">
+                <input type="hidden" name="_next" value="http://localhost:8000">
+                <input type="hidden" name="_cc" value="topgianthiago@gmail.com">
+                
+                <!-- Campos do formulário -->
+                <input type="text" id="user_name" name="user_name" placeholder="Seu nome" required>
+                <input type="email" id="user_email" name="user_email" placeholder="Seu e-mail" required>
+                <textarea id="message" name="message" placeholder="Sua mensagem" rows="5" required></textarea>
+                <button type="submit" id="submit-btn">Enviar</button>
+            </form>
+            <div id="form-status" class="form-status"></div>
+            <div class="social">
+                <a href="https://www.instagram.com/wwfbrasil/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="24" height="24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg></a>
+                <a href="https://www.facebook.com/wwfbrasil/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="24" height="24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="4"/></svg></a>
+            </div>
+        </section>
+    </main>
+    <footer class="apple-footer">
+        <p>&copy; 2025 Oceano Vivo</p>
+    </footer>
+        <!-- Botão de Chat/Bot -->
+        <div id="turtle-bot-btn" title="Fale com a ONG" onclick="toggleChatBot()">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="28" fill="#00bcd4"/>
+              <!-- Corpo da tartaruga -->
+              <ellipse cx="28" cy="32" rx="13" ry="10" fill="#fff"/>
+              <!-- Cabeça -->
+              <ellipse cx="28" cy="20" rx="5" ry="4" fill="#fff"/>
+              <!-- Olhos -->
+              <ellipse cx="26" cy="20" rx="0.7" ry="1" fill="#00bcd4"/>
+              <ellipse cx="30" cy="20" rx="0.7" ry="1" fill="#00bcd4"/>
+              <!-- Nadadeiras -->
+              <ellipse cx="16" cy="32" rx="3" ry="1.2" fill="#fff" transform="rotate(-20 16 32)"/>
+              <ellipse cx="40" cy="32" rx="3" ry="1.2" fill="#fff" transform="rotate(20 40 32)"/>
+              <ellipse cx="21" cy="40" rx="2.2" ry="1" fill="#fff" transform="rotate(-30 21 40)"/>
+              <ellipse cx="35" cy="40" rx="2.2" ry="1" fill="#fff" transform="rotate(30 35 40)"/>
+            </svg>
+        </div>
+        <div id="chat-bot-box">
+            <div class="chat-bot-top">
+                <div class="chat-bot-avatar">
+                    <svg width="44" height="44" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="28" cy="28" r="22" fill="#00bcd4"/>
+                        <ellipse cx="28" cy="32" rx="13" ry="10" fill="#fff"/>
+                        <ellipse cx="28" cy="20" rx="5" ry="4" fill="#fff"/>
+                        <ellipse cx="26" cy="20" rx="0.7" ry="1" fill="#00bcd4"/>
+                        <ellipse cx="30" cy="20" rx="0.7" ry="1" fill="#00bcd4"/>
+                        <ellipse cx="16" cy="32" rx="3" ry="1.2" fill="#fff" transform="rotate(-20 16 32)"/>
+                        <ellipse cx="40" cy="32" rx="3" ry="1.2" fill="#fff" transform="rotate(20 40 32)"/>
+                        <ellipse cx="21" cy="40" rx="2.2" ry="1" fill="#fff" transform="rotate(-30 21 40)"/>
+                        <ellipse cx="35" cy="40" rx="2.2" ry="1" fill="#fff" transform="rotate(30 35 40)"/>
+                    </svg>
+                </div>
+                <div class="chat-bot-title">Oceano Vivo <span></span></div>
+                <button id="close-chat-bot" onclick="toggleChatBot()" title="Fechar">&times;</button>
+            </div>
+            <div class="chat-body">
+                <div class="chat-msg bot">Olá! Como podemos ajudar você a salvar o oceano hoje?</div>
+            </div>
+            <form class="chat-input" onsubmit="sendChatMsg(event)">
+                <input type="text" id="chat-user-input" placeholder="Digite sua mensagem..." autocomplete="off" />
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

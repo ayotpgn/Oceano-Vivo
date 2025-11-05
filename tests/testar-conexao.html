@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔗 Teste de Conexão de Email</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: linear-gradient(135deg, #e3f2fd, #f0f8ff); }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 32px rgba(0,119,182,0.1); }
+        h1 { color: #0077b6; text-align: center; margin-bottom: 20px; }
+        .step { background: #f8f9fa; padding: 15px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #0077b6; }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #e0e7ef; border-radius: 8px; box-sizing: border-box; }
+        input:focus, textarea:focus { border-color: #0077b6; outline: none; }
+        button { background: linear-gradient(135deg, #0077b6, #00bcd4); color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; }
+        button:hover { transform: translateY(-2px); }
+        button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+        .status { margin-top: 15px; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; display: none; }
+        .success { background: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; }
+        .error { background: #ffebee; color: #c62828; border: 2px solid #f44336; }
+        .loading { background: #e3f2fd; color: #1565c0; border: 2px solid #2196f3; }
+        .code { background: #f1f1f1; padding: 10px; border-radius: 4px; font-family: monospace; overflow: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Teste de Conexão de Email</h1>
+        
+        <div class="step">
+            <strong>📋 Passo a Passo:</strong><br>
+            1. Acesse: <a href="https://formspree.io/" target="_blank">formspree.io</a><br>
+            2. Crie conta gratuita<br>
+            3. Crie um "New Form" com seu email<br>
+            4. Copie o endpoint e cole abaixo<br>
+            5. Teste o formulário!
+        </div>
+
+        <form id="connect-form">
+            <label><strong>🔗 Seu Endpoint do Formspree:</strong></label>
+            <input type="url" id="endpoint" placeholder="https://formspree.io/f/SEU_CODIGO" required>
+            
+            <label><strong>👤 Seu Nome (teste):</strong></label>
+            <input type="text" id="name" value="Teste Usuario" required>
+            
+            <label><strong>📧 Seu Email (teste):</strong></label>
+            <input type="email" id="email" value="teste@email.com" required>
+            
+            <label><strong>💬 Mensagem (teste):</strong></label>
+            <textarea id="message" required>Esta é uma mensagem de teste para verificar se o email está funcionando!</textarea>
+            
+            <button type="submit" id="btn">🚀 Testar Conexão</button>
+        </form>
+        
+        <div id="status" class="status"></div>
+        
+        <div class="step" style="margin-top: 20px;">
+            <strong>🔧 Para conectar permanentemente:</strong><br>
+            Após o teste funcionar, cole seu endpoint no arquivo:<br>
+            <div class="code">src/script.js - linha 5</div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('connect-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const endpoint = document.getElementById('endpoint').value;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const btn = document.getElementById('btn');
+            const status = document.getElementById('status');
+            
+            // Validar endpoint
+            if (!endpoint.includes('formspree.io/f/')) {
+                showStatus('❌ Endpoint inválido! Use: https://formspree.io/f/SEU_CODIGO', 'error');
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.textContent = '🔄 Testando...';
+            showStatus('🔄 Enviando teste...', 'loading');
+            
+            const formData = new FormData();
+            formData.append('user_name', name);
+            formData.append('user_email', email);
+            formData.append('message', message);
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                if (response.ok) {
+                    showStatus('✅ SUCESSO! Email enviado. Verifique sua caixa de entrada!', 'success');
+                    setTimeout(() => {
+                        showStatus(`🎯 CONECTADO! Cole este endpoint no código:\n${endpoint}`, 'success');
+                    }, 3000);
+                } else {
+                    const error = await response.text();
+                    showStatus(`❌ Erro ${response.status}: ${error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Erro de conexão: ${error.message}`, 'error');
+            }
+            
+            btn.disabled = false;
+            btn.textContent = '🚀 Testar Conexão';
+        });
+        
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
